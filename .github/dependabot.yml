@@ -1,0 +1,53 @@
+version: 2
+updates:
+  - package-ecosystem: docker
+    directory: /build/docker
+    schedule:
+      interval: weekly
+    groups:
+      dependencies:
+        patterns:
+          - '*'
+  - package-ecosystem: docker-compose
+    directory: /build/docker
+    schedule:
+      interval: weekly
+    groups:
+      dependencies:
+        patterns:
+          - '*'
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dependencies:
+        patterns:
+          - '*'
+  - package-ecosystem: gitsubmodule
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dependencies:
+        patterns:
+          - '*'
+  - package-ecosystem: npm
+    directory: /src/tribler/ui
+    schedule:
+      interval: weekly
+    groups:
+      dependencies:
+        patterns:
+          - '*'
+  - package-ecosystem: pip
+    directories:
+      - /
+      - /build
+      - /doc
+    schedule:
+      interval: weekly
+    groups:
+      dependencies:
+        patterns:
+          - '*'
